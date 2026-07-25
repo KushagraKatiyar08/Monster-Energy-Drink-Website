@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MONSTER ENERGY | Unleash The Beast</title>
+  <meta name="description" content="Experience the explosive energy surge with our interactive 360 canvas scroll animation. Feel the beast within." />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  
+  <!-- Google Fonts & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Geist:wght@100..900&family=Space+Grotesk:wght@300..700&family=Inter:wght@300;400;600;800;900&family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Tailwind Configuration -->
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-fixed": "#1a1c1c",
+            "on-surface": "#e4e2e1",
+            "surface-dim": "#131313",
+            "on-secondary-container": "#bab8b7",
+            "secondary-fixed-dim": "#c8c6c5",
+            "tertiary-fixed": "#e2e2e2",
+            "secondary-container": "#4a4949",
+            "surface-tint": "#4ce346",
+            "surface-bright": "#393939",
+            "on-primary-fixed-variant": "#005306",
+            "on-error-container": "#ffdad6",
+            "inverse-surface": "#e4e2e1",
+            "primary-container": "#32cd32",
+            "surface-container-highest": "#353535",
+            "outline-variant": "#3d4a39",
+            "surface-container": "#1f2020",
+            "tertiary-container": "#b1b2b2",
+            "primary": "#55ea4d",
+            "surface-container-low": "#1b1c1c",
+            "surface-container-lowest": "#0e0e0e",
+            "inverse-primary": "#006e0a",
+            "surface": "#131313",
+            "on-primary-fixed": "#002201",
+            "surface-container-high": "#2a2a2a",
+            "primary-fixed-dim": "#4ce346",
+            "on-error": "#690005",
+            "on-primary-container": "#005105",
+            "background": "#131313",
+            "secondary": "#c8c6c5",
+            "primary-fixed": "#75ff68",
+            "inverse-on-surface": "#303030",
+            "secondary-fixed": "#e5e2e1",
+            "tertiary-fixed-dim": "#c6c6c7",
+            "on-tertiary": "#2f3131",
+            "on-tertiary-container": "#434545",
+            "on-secondary-fixed-variant": "#474646",
+            "error": "#ffb4ab",
+            "error-container": "#93000a",
+            "on-secondary-fixed": "#1c1b1b",
+            "on-tertiary-fixed-variant": "#454747",
+            "on-secondary": "#313030",
+            "tertiary": "#cdcdcd",
+            "on-surface-variant": "#bccbb4",
+            "on-primary": "#003a03",
+            "on-background": "#e4e2e1",
+            "outline": "#869580",
+            "surface-variant": "#353535"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "container-max": "1440px",
+            "gutter": "24px",
+            "unit": "8px",
+            "margin-desktop": "64px",
+            "margin-mobile": "16px"
+          },
+          "fontFamily": {
+            "display-xl": ["Anton"],
+            "label-caps": ["Space Grotesk"],
+            "headline-lg": ["Anton"],
+            "headline-md": ["Anton"],
+            "body-lg": ["Geist"],
+            "body-md": ["Geist"],
+            "headline-lg-mobile": ["Anton"]
+          },
+          "fontSize": {
+            "display-xl": ["72px", { "lineHeight": "1.0", "letterSpacing": "0.02em", "fontWeight": "400" }],
+            "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.15em", "fontWeight": "700" }],
+            "headline-lg": ["48px", { "lineHeight": "1.1", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "1.2", "fontWeight": "400" }],
+            "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "headline-lg-mobile": ["32px", { "lineHeight": "1.1", "fontWeight": "400" }]
+          }
+        },
+      },
+    }
+  </script>
+
+  <!-- Custom CSS Styles -->
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    .glow-hover:hover {
+        box-shadow: 0 0 15px #32CD32;
+    }
+    .industrial-border {
+        border: 1px solid #262626;
+    }
+    .active-industrial-border {
+        border: 1px solid #32CD32;
+        box-shadow: inset 0 0 10px rgba(50, 205, 50, 0.1);
+    }
+    .hide-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .hide-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="font-body-md text-body-md antialiased selection:bg-primary selection:text-surface">
+
+  <!-- Preloader Screen -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-content">
+      <div class="brand-logo">
+        <i class="fa-solid fa-bolt-lightning neon-bolt"></i>
+        <span>MONSTER</span>
+      </div>
+      <div class="loading-title">INITIALIZING BEAST ENGINE</div>
+      <div class="progress-bar-container">
+        <div id="progress-bar" class="progress-bar"></div>
+      </div>
+      <div class="progress-text">
+        <span id="progress-percent">0%</span>
+        <span id="progress-count">0 / 240 FRAMES</span>
+      </div>
+      <div class="loading-subtext">Preloading High-Definition Splash Frames...</div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <span class="claw-icon">///</span>
+        <span class="logo-text">MONSTER</span>
+        <span class="logo-badge">ENERGY</span>
+      </a>
+      
+      <nav class="nav-links">
+        <a href="#experience" class="nav-item active">The Surge</a>
+        <a href="#arsenal" class="nav-item">The Arsenal</a>
+        <a href="#army" class="nav-item">Monster Army</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Content Container -->
+  <main>
+    <!-- Sticky Canvas Scroll Section Container -->
+    <section id="experience" class="scroll-track-section">
+      <!-- Fixed Sticky Viewport for Canvas & Story Overlays -->
+      <div class="sticky-viewport">
+        
+        <!-- Canvas Background -->
+        <canvas id="animation-canvas"></canvas>
+
+        <!-- Vignette & Glow Overlay -->
+        <div class="canvas-overlay-vignette"></div>
+        <div class="canvas-ambient-glow"></div>
+
+        <!-- Hero Text Overlay -->
+        <div id="hero-text-overlay" class="hero-text-overlay">
+          <h1 class="hero-main-title">Monster Energy Drink</h1>
+          <p class="hero-sub-title">Unleash the Beast</p>
+        </div>
+
+        <!-- Scroll Indicator Hint -->
+        <div id="scroll-hint" class="scroll-hint">
+          <div class="mouse-icon">
+            <div class="wheel"></div>
+          </div>
+          <span>SCROLL TO UNLEASH</span>
+        </div>
+
+
+      </div>
+    </section>
+
+    <!-- Product Lineup (Bento Grid) Section from code.html -->
+    <section id="arsenal" class="py-24 px-margin-mobile md:px-margin-desktop bg-surface relative z-20">
+      <div class="max-w-container-max mx-auto">
+        <div class="flex justify-between items-end mb-12">
+          <div>
+            <h2 class="font-headline-lg text-headline-lg uppercase text-on-surface">The Arsenal</h2>
+            <div class="h-1 w-24 bg-primary mt-4"></div>
+          </div>
+          <a class="font-label-caps text-label-caps text-primary uppercase hover:underline hidden md:flex items-center gap-1" href="#">
+            View All Flavors <span class="material-symbols-outlined text-sm">arrow_forward</span>
+          </a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[300px]">
+          <!-- Main Product Card (Large) -->
+          <div class="md:col-span-2 md:row-span-2 bg-surface-container-low industrial-border p-8 relative overflow-hidden group hover:active-industrial-border transition-all duration-300">
+            <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent z-0 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            <div class="relative z-10 h-full flex flex-col justify-between">
+              <div>
+                <h3 class="font-headline-md text-headline-md uppercase text-primary mb-2">Original Green</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant max-w-xs">The one that started it all. Sweet, salty, aggressive.</p>
+              </div>
+              <div class="flex justify-between items-end">
+                <span class="font-label-caps text-label-caps text-secondary uppercase">Classic Energy</span>
+                <button class="w-12 h-12 bg-surface-container border border-primary/30 rounded-full flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-surface transition-colors">
+                  <span class="material-symbols-outlined">add</span>
+                </button>
+              </div>
+            </div>
+            <img class="absolute bottom-[-10%] right-[-10%] w-3/4 object-contain transform group-hover:scale-110 transition-transform duration-500 z-0" data-alt="Classic Monster Energy can" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2W7tA1a0TUJVOPFSJm1rg9HgPpIP37FM65qHCH1v46_xzewMVH8eECWL7kv37jObL6yA8LHBzXhNtS2J4UQtTh1uvcMeAi0DXQZy-UQ7poCgJvNIXIivJZMDxYQo9MRJnrn1QAkdLvRNyNlBQds7pDi8jFGHim3w40F4DIX4MTMmuolK0Z79TBHGUvA_-IXvx4IENR8aqPaU3rVup5vLvCciRi58urvvg_g6_7rdzuWblKbvgQvcIFa5nLKtZyHvW1v1E8LKj0MMk"/>
+          </div>
+          <!-- Ultra Card -->
+          <div class="bg-surface-container-low industrial-border p-6 relative overflow-hidden group hover:active-industrial-border transition-all duration-300">
+            <div class="relative z-10 h-full flex flex-col justify-between">
+              <h3 class="font-headline-md text-2xl uppercase text-on-surface">Zero Ultra</h3>
+              <button class="w-10 h-10 bg-surface-container border border-surface-container-highest rounded-full flex items-center justify-center text-on-surface group-hover:text-primary transition-colors">
+                <span class="material-symbols-outlined">arrow_forward</span>
+              </button>
+            </div>
+            <img class="absolute -bottom-4 -right-4 w-2/3 object-contain opacity-80 group-hover:opacity-100 transition-opacity" data-alt="Monster Zero Ultra can" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9n3GG2FNPIAxKz6_tzSx4ELYyKoFTMGmBDdEfgbmqWQB1S-sOVGTUtFoTzICoVNyow5FC0q7ZMZQs9ejYMi0Jx7PEn1C3Y9O15IVaVi7EgyxHt8-f3Lu7r3oC3cwcqz45VyN1LTsmw8BsbXe33A22XGC40-ZVzYcqmWGPmvj18Iy9hEumWCZ07gByaMgj1GNTQuxPABm6Zm_64zal0x_qE3ACtyHIJLymqWAyHV-Na1MjCWR0ATyMqlg3iBFn5YvNicL81xaqENsS"/>
+          </div>
+          <!-- Juice Card -->
+          <div class="bg-surface-container-low industrial-border p-6 relative overflow-hidden group hover:active-industrial-border transition-all duration-300">
+            <div class="relative z-10 h-full flex flex-col justify-between">
+              <h3 class="font-headline-md text-2xl uppercase text-[#FF6600]">Juice Pipeline</h3>
+              <button class="w-10 h-10 bg-surface-container border border-surface-container-highest rounded-full flex items-center justify-center text-on-surface group-hover:text-[#FF6600] transition-colors">
+                <span class="material-symbols-outlined">arrow_forward</span>
+              </button>
+            </div>
+            <img class="absolute -bottom-4 -right-4 w-2/3 object-contain opacity-80 group-hover:opacity-100 transition-opacity" data-alt="Pipeline Punch can" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCV678RQuIf53l3yB3TyLFkx8j01QHafb0SyqEw1T-6Qabq5nUQzXoBjEdVg7M-iGDUQKRGrWG35zNAM5uvBDs3MUuqHdHaSKj5GKYSfjv-kxAa6Hxyt7G-JbdQ1CWWFQqdHL73AAGHpceLODF0ixeWjmdMim7yU1DHMtL5L-rU8bRCC4G7YzTi62Uj7MZeeG731zjSmn1OAGIR3TFtKVYtMFVtdFL-lAMmITo_qFa9WDQOVsDsyTBtlZ0piyxFpmkGFP5MmKe5R7iL"/>
+          </div>
+          <!-- Rehab Card -->
+          <div class="md:col-span-2 bg-surface-container-low industrial-border p-6 flex items-center justify-between group hover:active-industrial-border transition-all duration-300">
+            <div class="z-10 w-1/2">
+              <h3 class="font-headline-md text-headline-md uppercase text-[#FFD700] mb-2">Rehab Tea + Lemonade</h3>
+              <p class="font-body-md text-sm text-on-surface-variant mb-4">Refresh, Recover, Revive. Non-carbonated energy.</p>
+              <span class="font-label-caps text-[10px] text-secondary uppercase border border-surface-container-highest px-2 py-1">Non-Carbonated</span>
+            </div>
+            <div class="w-1/2 h-full relative">
+              <img class="absolute inset-0 w-full h-full object-cover object-right" data-alt="Monster Rehab cans" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIeOD5oLAsOcDgUvm4xB3YTp_MBaNvw4PD_yJarIjef_8zt3cG65hKefcm7Zwj88wkIg7ltkLVn7MNww0jmbZ5irCVlBz94ewMA0TNVHNuKJoWTYCPmU7NCEpEeRY2rfzoAS1U8JDflE-UevOCawMwQ0F0aQqtC24dtiI1TpJa6wosmCh4epYaKrka9-NUKWHvLRwF_NunE-dYkdNm2g_Ud2CiN9r80NYnQL-APGt9pg6Szob6DHszxR-ss1Q18AF8bD7ANsKeaBgP"/>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Athlete Roster Gallery Section from code.html -->
+    <section id="army" class="py-24 bg-surface-container-lowest border-t border-b border-surface-container-highest relative overflow-hidden z-20">
+      <div class="absolute inset-0 opacity-10 mix-blend-overlay bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjMDAwIiAvPgo8cmVjdCB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBmaWxsPSIjMzJDRDMyIiAvPgo8L3N2Zz4=')]"></div>
+      <div class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-12 relative z-10 flex justify-between items-center">
+        <div>
+          <h2 class="font-headline-lg text-headline-lg uppercase text-on-surface">Monster Army</h2>
+          <p class="font-label-caps text-label-caps text-primary mt-2">ELITE ATHLETES. NO COMPROMISE.</p>
+        </div>
+        <div class="flex gap-2">
+          <button class="w-12 h-12 bg-surface-container border border-surface-container-highest hover:border-primary flex items-center justify-center text-on-surface hover:text-primary transition-colors">
+            <span class="material-symbols-outlined">chevron_left</span>
+          </button>
+          <button class="w-12 h-12 bg-surface-container border border-surface-container-highest hover:border-primary flex items-center justify-center text-on-surface hover:text-primary transition-colors">
+            <span class="material-symbols-outlined">chevron_right</span>
+          </button>
+        </div>
+      </div>
+      <!-- Horizontal Scroll Gallery -->
+      <div class="flex overflow-x-auto hide-scrollbar gap-6 px-margin-mobile md:px-margin-desktop pb-8 relative z-10">
+        <!-- Athlete Card 1 -->
+        <div class="flex-none w-[300px] md:w-[400px] h-[500px] relative group cursor-pointer">
+          <img class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Eli Tomac Motocross" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAaXJn8DRs195CmfIuvfchwhlpkczbTZNVcsaXZ41m3_esc30VWFlSXHQ8-R2uIlFnasT8yY-tanuimNkynQgS2p80C-BBEeIHno5J5kY0yOUoY1HZDTvdYvcWZsESFaLOdBJBJTC75h2W7algjA55oAcNtKhvqifKBHiwl8eIcmf2UWAN0-9u9zxe7POgIeBHSvAkaY9jA5QwGimFR_f9Ki5WNWOaKQ3z6YZL7qRtXdQzeN9EcZIO8TlXu0LY21q4VrDIwBufCG76"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/50 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 p-6 w-full border-l-4 border-transparent group-hover:border-primary transition-all duration-300">
+            <span class="font-label-caps text-label-caps text-primary mb-2 block">MOTOCROSS</span>
+            <h3 class="font-headline-md text-headline-md uppercase text-on-surface">Eli Tomac</h3>
+          </div>
+        </div>
+        <!-- Athlete Card 2 -->
+        <div class="flex-none w-[300px] md:w-[400px] h-[500px] relative group cursor-pointer">
+          <img class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Nyjah Huston Skateboard" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDn9DLMakkabQ6gm1XpNthNEQdMuR4ise6SxQXijPq2Nr4ruNV_pPH4nY1EBts8RemvU2BqEaKaheoLNVYLuslnZgxHsG9ecFhZrf1e3df5ogWrq4AAt9RRVA1J-xYs9J45FWj_nQi6uHmtZoVCkFteo-lhLfeaqeCvGPVhmnqCQnm-LljVYal709DN2UqXsk5hB9VCzqPXRUE3noUjIhXoUS483PELTBVLn20pYkVnrL8JUQIFAzidfjrsf4iM6GiU3GZz4shoM5ym"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/50 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 p-6 w-full border-l-4 border-transparent group-hover:border-primary transition-all duration-300">
+            <span class="font-label-caps text-label-caps text-primary mb-2 block">SKATEBOARD</span>
+            <h3 class="font-headline-md text-headline-md uppercase text-on-surface">Nyjah Huston</h3>
+          </div>
+        </div>
+        <!-- Athlete Card 3 -->
+        <div class="flex-none w-[300px] md:w-[400px] h-[500px] relative group cursor-pointer">
+          <img class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="Ken Block Rallycross" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOaX8ZViPC_LF656Zbhyqza3vXhahvJE1ne-6DlaLTQNw_QgjXu1ZxnE2C1rYeOu3hu1FErUxR8fO4ANAIoBFZDq4eaAgobV58e5-5m-540CExAgaD1v3QhvQUMWlfEOzKUDn4I1FktqY3USqdwJ7qmfNh9hzCFtROQn1SOzcW7tDKMPmE4ETQ6Adf7T80bs--VT44AZ0sC9cEEmVIIYJ4Pviu1xKIQjHsEh5y4VeT-HwyBkuqzxdNRh2CLB0MNPQCriqyb2kBowE6"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/50 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 p-6 w-full border-l-4 border-transparent group-hover:border-primary transition-all duration-300">
+            <span class="font-label-caps text-label-caps text-primary mb-2 block">RALLYCROSS</span>
+            <h3 class="font-headline-md text-headline-md uppercase text-on-surface">Ken Block</h3>
+          </div>
+        </div>
+        <!-- Athlete Card 4 -->
+        <div class="flex-none w-[300px] md:w-[400px] h-[500px] relative group cursor-pointer bg-surface-container-low industrial-border flex items-center justify-center">
+          <div class="text-center group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary mb-4 block">grid_view</span>
+            <span class="font-label-caps text-label-caps text-on-surface uppercase tracking-widest">View Roster</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Industrial Footer from code.html -->
+  <footer class="w-full px-margin-desktop py-12 flex flex-col md:flex-row justify-between items-start gap-8 bg-surface-container-lowest border-t border-primary/20 transition-colors duration-300 relative z-20">
+    <div class="flex flex-col gap-6">
+      <span class="font-headline-lg text-headline-lg text-primary uppercase leading-none">MONSTER</span>
+      <p class="font-body-md text-body-md text-secondary-fixed-dim max-w-sm">
+        Fueling athletes, musicians, and fans worldwide. Unleash the beast.
+      </p>
+    </div>
+    <div class="flex flex-col gap-8 md:items-end">
+      <div class="flex flex-wrap gap-6 md:justify-end">
+        <a class="font-label-caps text-label-caps text-secondary-fixed-dim hover:text-white hover:underline transition-colors duration-300 uppercase" href="#">PRIVACY POLICY</a>
+        <a class="font-label-caps text-label-caps text-secondary-fixed-dim hover:text-white hover:underline transition-colors duration-300 uppercase" href="#">TERMS OF USE</a>
+        <a class="font-label-caps text-label-caps text-secondary-fixed-dim hover:text-white hover:underline transition-colors duration-300 uppercase" href="#">CONTACT US</a>
+        <a class="font-label-caps text-label-caps text-secondary-fixed-dim hover:text-white hover:underline transition-colors duration-300 uppercase" href="#">COUPONS</a>
+        <a class="font-label-caps text-label-caps text-secondary-fixed-dim hover:text-white hover:underline transition-colors duration-300 uppercase" href="#">CAREERS</a>
+      </div>
+      <p class="font-label-caps text-[10px] text-secondary-fixed-dim tracking-widest">
+        © 2026 MONSTER ENERGY COMPANY. ALL RIGHTS RESERVED.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Main JavaScript File -->
+  <script src="main.js"></script>
+</body>
+</html>
